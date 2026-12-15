@@ -199,6 +199,7 @@ class Images {
 			}
 		});
 
+		// Load only user-supplied backup stubs; automatic stub capture is disabled.
 		for (let i = 0; i < 5; i++) {
 			if (!this.stub[i].user) {
 				const pth = i != 4 ? 'cov' : 'art';
@@ -437,28 +438,29 @@ class Images {
 	}
 
 	checkUserStub(type, handle) {
-		switch (type) {
-			case 'art': {
-				if (this.stub[4].user) break;
-				const stubArtUser = utils.GetAlbumArtV2(handle, 4);
-				if (stubArtUser) stubArtUser.SaveAs(this.stub.art.file);
-				if ($.file(this.stub.art.file)) {
-					this.stub[4].user = gdi.Image(this.stub.art.file);
-					this.stub[4].path = this.stub.art.file;
-				}
-				break;
-			}
-			case 'cov': {
-				if (this.stub[0].user) break;
-				const stubCovUser = utils.GetAlbumArtV2(handle, 0);
-				if (stubCovUser) stubCovUser.SaveAs(this.stub.cov.file);
-				if ($.file(this.stub.cov.file)) {
-					this.stub[0].user = gdi.Image(this.stub.cov.file);
-					this.stub[0].path = this.stub.cov.file;
-				}
-				break;
-			}
-		}
+		// Automatic capture/saving of UserStub images is disabled because it can turn another item's artwork into the global placeholder.
+		// switch (type) {
+		// 	case 'art': {
+		// 		if (this.stub[4].user) break;
+		// 		const stubArtUser = utils.GetAlbumArtV2(handle, 4);
+		// 		if (stubArtUser) stubArtUser.SaveAs(this.stub.art.file);
+		// 		if ($.file(this.stub.art.file)) {
+		// 			this.stub[4].user = gdi.Image(this.stub.art.file);
+		// 			this.stub[4].path = this.stub.art.file;
+		// 		}
+		// 		break;
+		// 	}
+		// 	case 'cov': {
+		// 		if (this.stub[0].user) break;
+		// 		const stubCovUser = utils.GetAlbumArtV2(handle, 0);
+		// 		if (stubCovUser) stubCovUser.SaveAs(this.stub.cov.file);
+		// 		if ($.file(this.stub.cov.file)) {
+		// 			this.stub[0].user = gdi.Image(this.stub.cov.file);
+		// 			this.stub[0].path = this.stub.cov.file;
+		// 		}
+		// 		break;
+		// 	}
+		// }
 	}
 
 	chkPths(pths, fn, type, cusCovPaths) {
